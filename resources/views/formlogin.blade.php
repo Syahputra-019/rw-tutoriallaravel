@@ -49,10 +49,33 @@
                         </svg>
                         Login with Google
                     </a>
+                    <a href="{{ route('password.request') }}">Forgot password?</a>
                 </div>
             </form>
         </div>
     </div>
+
+    @if (session('status'))
+        <div>{{ session('status') }}</div>
+    @endif
+
+    @if ($errors->any())
+        <div>
+            <ul>
+                @foreach ($errors->all() as $err)
+                    <li>{{ $err }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
+
+    <form action="{{ route('password.email') }}" method="POST">
+        @csrf
+        <label>Email:</label>
+        <input type="email" name="email" value="{{ old('email') }}" required>
+        <button type="submit">Kirim Link Reset Password</button>
+    </form>
+
 </body>
 
 </html>

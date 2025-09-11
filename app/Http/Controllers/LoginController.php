@@ -86,4 +86,9 @@ class LoginController extends Controller
         dd($e->getMessage());
     }
     }
+
+    public function create()
+{
+    return view('/setelahlogin'); // pastikan file view ada di resources/views/auth/login.blade.php
+}
 }

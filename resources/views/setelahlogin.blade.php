@@ -23,6 +23,10 @@
                         <h4 class="mb-3">Halo, {{ Auth::user()->name ?? 'User' }}!</h4>
                         <p>Anda berhasil login</p>
                     </div>
+                    <form action="{{ route('logout') }}" method="POST">
+                        @csrf
+                        <button type="submit">Logout</button>
+                    </form>
                 </div>
             </div>
         </div>
